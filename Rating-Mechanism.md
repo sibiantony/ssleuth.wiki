@@ -1,8 +1,3 @@
-Starting from version 0.2.3 SSleuth supports configuring how the rating is calculated. So why configure it ? why not just use it as is ? If you are an advanced user who knows how and what to look for, then perhaps you can make use of this. Or else, it better be left as is. 
-Secondly, these ratings are subject to change in future. It is more of research interest and not by any means final. I would welcome community feedback on how they'd tweak the ratings. 
-
-## Quick hands-on
-As a quick example, if you like to make SSleuth behave like the way Firefox does : Set cipher suite rating to 0.0, PFS to 0.0, Extended validation 2.0, Firefox status to 8.0 and certificate state to 0.0). This would make bring up a 'blue' status for all sites with a valid certificate + encryption, and a 'green' status for those with extended validation.
 
 ## Default ratings
 The way the overall ratings are arrived at is like this : For each of the five parameters (Cipher suite, Perfect forward secrecy, connection status from Firefox, certificate status and presence of an extended validation in certificate), 'weights' are applied to calculate the ratings. The default weights are - 
@@ -13,3 +8,65 @@ The way the overall ratings are arrived at is like this : For each of the five p
 * Certificate status - 1.0/10
 * EV certificate - 1.0/10
 
+### Cipher suite ratings
+Cipher suite ratings are based on the encryption algorithm used and
+the HMAC. Stronger block ciphers (like AES-256, CAMELLIA-256) are rated
+the highest (10/10) while ciphers using smaller keylength (eg: DES) are demoted.
+Although RC4 ciphers are broken, at the moment
+for an attack to be practical, access to [huge amounts of data encrypted using different keys are necessary.](https://community.qualys.com/blogs/securitylabs/2013/03/19/rc4-in-tls-is-broken-now-what)
+For this reason, although RC4 is rated low, it is not the least.
+
+SHA-1 and MD5 digests are reportedly weak, hence there are warning
+texts on the addon panel to notify of the weakness.
+
+The  cipher suite ratings can be found here : [modules/cipher-suites.js](https://github.com/sibiantony/ssleuth/blob/master/modules/cipher-suites.js)
+While calculating the overall connection rating, SSleuth gives a weight
+of 5/10 for cipher suite alone.
+
+### Perfect forward secrecy
+If the cipher suite supports perfect forward secrecy (Ephemeral Diffie-Hellmann
+key exchange) a point of 1 is awarded. Since the points are given separately 
+for PFS, the key exchange algorithm is not considered while rating the
+cipher suites.
+
+### Firefox connection status
+Another point is awarded for a 'Secure' connection status from Firefox's
+own flags. The Firefox flag reports 3 states : 'Secure', 'Broken' or
+'Insecure'. For the latter 2 states, the API does not really inform
+of the reason as to why. Many a times, the 'Broken' state is due to unencrypted http content
+loaded over a secure connection. The same state can also be reported for potentially
+insecure content (flash plugins). Firefox notifies the user
+on these explicity via the browser UI. If the states are 'Broken' or
+'Insecure' there are no points awarded.
+
+### Valid certificate
+A valid certificate earns another point. As of now, the validity is checked
+for a matching domain name and valid dates on the certificate.
+An extended validation (EV) certificate also gains another point out of 10.
+
+No claims are made that the above approach is the right way to
+estimate connection strength. For an advanced user it is possible to change the way the ratings are arrived at. (See below)
+
+### References
+
+The cipher strength ratings and those reported by [SSL labs](https://www.ssllabs.com/ssltest/index.html)
+were compared during the development.
+Firefox developer Brian Smith [makes a proposal here](https://briansmith.org/browser-ciphersuites-01.html)
+on the cipher suites to be enabled/disabled for all major browsers, along with a catalog of common
+cipher suites.
+
+There is also an [IETF working group](https://datatracker.ietf.org/wg/uta/charter/) that aims to propose a set of best practices for TLS clients and servers, including recommending versions of TLS, cipher suites etc.
+
+The current SSL/TLS parameters registrty available from IANA : https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+
+## Configuring the ratings
+Starting from version 0.2.3 SSleuth supports configuring how the rating is calculated. So why configure it ? why not just use it as is ? If you are an advanced user who knows how and what to look for, then perhaps you can make use of this. Or else, it better be left as is. An advanced user, say, can 'monitor' only the cipher suites used and discard the remaining stuff with configurable ratings.
+Secondly, the ratings are subject to change in future. It is more of research interest and not by any means final. I welcome community feedback on how others would tweak the ratings. 
+
+### Quick hands-on
+As a quick example, if you like to make SSleuth behave like the default Firefox identity box : Set cipher suite rating to 0.0, PFS to 0.0, Extended validation to 2.0, Firefox status to 8.0 and certificate state to 0.0). This would make bring up a 'blue' status for all sites with a valid certificate, and a 'green' status for those with extended validation.
+
+### Ratings for cipher suites 
+Cipher suites ratings itself are normalized to a maximum of 10.0. Which is then given a weight according to the overall rating explained above. Currently key exchange gets 2.0/10 (note that PFS is awarded separately), bulk cipher 6.0/10 and HMAC 2.0/10. This can as well be configured in the preferences interface. 
+
+The individual algorithm ratings for cipher suites aren't exposed for tweaking. That is a lot of work, but could be done if there is user interest.
