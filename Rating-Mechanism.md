@@ -63,7 +63,7 @@ Starting from version 0.2.3 SSleuth supports configuring how the rating is calcu
 Secondly, the ratings are subject to change in future. It is more of research interest and not by any means final. I welcome community feedback on how others would tweak the ratings. 
 
 ### Quick hands-on
-As a quick example, if you like to make SSleuth behave like the default Firefox identity box : Set cipher suite rating to 0.0, PFS to 0.0, Extended validation to 2.0, Firefox status to 8.0 and certificate state to 0.0). This would make bring up a 'blue' status for all sites with a valid certificate, and a 'green' status for those with extended validation.
+As a quick example, if you like to make SSleuth behave like the default Firefox identity box : Set cipher suite rating to 0.0, PFS to 0.0, Extended validation to 2.0, Firefox status to 8.0 and certificate state to 0.0). This would make SSleuth bring up a 'blue' status for all sites with a valid certificate, and a 'green' status for those with extended validation.
 
 ### Ratings for cipher suites 
 Cipher suites ratings itself are normalized to a maximum of 10.0. Which is then given a weight according to the overall rating explained above. Currently key exchange gets 2.0/10 (note that PFS is awarded separately), bulk cipher 6.0/10 and HMAC 2.0/10. This can as well be configured in the preferences interface. 
