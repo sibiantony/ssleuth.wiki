@@ -1,9 +1,8 @@
-
 ## Default ratings
 The way the overall ratings are arrived at is like this : For each of the five parameters (Cipher suite, Perfect forward secrecy, connection status from Firefox, certificate status and presence of an extended validation in certificate), 'weights' are applied to calculate the ratings. The default weights are - 
 
 * Cipher suite  - 5.0/10
-* PFS - 2.0/10
+* Perfect forward secrecy - 2.0/10
 * Firefox status - 1.0/10
 * Certificate status - 1.0/10
 * EV certificate - 1.0/10
