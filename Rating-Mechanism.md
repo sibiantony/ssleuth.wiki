@@ -56,10 +56,10 @@ cipher suites.
 
 There is also an [IETF working group](https://datatracker.ietf.org/wg/uta/charter/) that aims to propose a set of best practices for TLS clients and servers, including recommending versions of TLS, cipher suites etc.
 
-The current SSL/TLS parameters registrty available from IANA : https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+The current SSL/TLS parameters registry available from IANA : https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
 
 ## Configuring the ratings
-Starting from version 0.2.3 SSleuth supports configuring how the rating is calculated. So why configure it ? why not just use it as is ? If you are an advanced user who knows how and what to look for, then perhaps you can make use of this. Or else, it better be left as is. An advanced user, say, can 'monitor' only the cipher suites used and discard the remaining stuff with configurable ratings.
+Starting from version 0.2.3 SSleuth supports configuring how the rating is calculated. So why configure it ? why not just use it as is ? If you are an advanced user who knows how and what to look for, then perhaps you can make use of this. Or else, it better be left as is. An advanced user, say, can 'monitor' only the cipher suites used and ignore the remaining stuff with configurable ratings.
 Secondly, the ratings are subject to change in future. It is more of research interest and not by any means final. I welcome community feedback on how others would tweak the ratings. 
 
 ### Quick hands-on
