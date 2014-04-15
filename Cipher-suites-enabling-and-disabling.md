@@ -23,4 +23,4 @@ There are two lists that are pre-configured for users' convenience.
 * and a list of cipher suites which doesn't offer perfect forward secrecy (excluding the RC4 suites which are in the first list). 
 So users can choose to disable both and try to connect with stronger suites (or one after another checking for availability of cipher suites with server)
 
-A better way to organize your list would be to create a list of all suites, disable them, and then a list of stronger suites and enable them. Due to some technical difficulties (Cipher suites differences across Firefox releases) such a config is not pre-created in SSleuth.
+A better way to organize your list would be to create a list of all suites, disable them, and then a list of stronger suites and enable them. Due to some technical difficulties (Cipher suites differences across Firefox releases etc.) such a config is not pre-created in SSleuth.
