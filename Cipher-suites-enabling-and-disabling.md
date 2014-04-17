@@ -1,4 +1,4 @@
-Starting from version 0.2.3, SSleuth lets users enable/disable cipher suites. This is available at notifier-rightclick-menu -> `Preferences` -> `Cipher suites`.  There are roughly 35 cipher suites that is shipped with Firefox (as of version 28.0). Users can create a list of cipher suites, and choose to enable, disable or reset to their default values. The configured lists will appear in the right click menu of the notifier. By default, SSleuth leaves all the cipher suites as is, and nothing will be done unless user initiates enable/disable.
+Starting from version 0.2.3, SSleuth lets users enable/disable cipher suites. This can be configured from notifier-rightclick-menu -> `Preferences` -> `Cipher suites`.  There are roughly 35 cipher suites that is shipped with Firefox (as of version 28.0). Users can create a list of cipher suites, and choose to enable, disable or reset to their default values. The configured lists will appear in the right click menu of the notifier. By default, SSleuth leaves all the cipher suites as is, and nothing will be done unless user initiates enable/disable.
 
 ## Important things to note
 
