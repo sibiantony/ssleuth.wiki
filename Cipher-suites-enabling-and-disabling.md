@@ -3,16 +3,15 @@ Starting from version 0.2.3, SSleuth lets users enable/disable cipher suites. Th
 ## Important things to note
 
 * The list is global and enabling/disabling the cipher suites will impact all new pages you're going to visit - and not just the page you're in now. 
-* Most often page contents are cached, so once you toggle a list of cipher suites, remember to do a reload overriding cache (Shift+Ctrl+R shortcut for en-US) to see the effect of your change. 
 * Avoid creating lists which has cipher suites in common. And if you do, note that the lists are enabled/disabled in the order in which the lists are created. The final list takes precedence over the others.
 * When creating a new list, the available cipher suites are scanned from the currently used version of Firefox (from the security.ssl3.* branch). So the list may not be really portable across new Firefox releases when cipher suites are added/removed. To be on the safe side, and to not to clutter user preferences, SSleuth would only touch a cipher suite if it is actually present.
+* Most often page contents are cached, so once you toggle a list of cipher suites, SSleuth will automatically do a cache-overriding reload if the current tab is on a secure page. (This behaviour could be made configurable in a future release).
 
 ## Toggle states
 
 * Default = The cipher suites in the list are reset to their default value once. Following which the states are left untouched. 
 * Enable = The cipher suites in the list are enabled for use.
 * Disable = The cipher suites in the list are disabled from use. 
-* Remember to reload-overriding-cache!
 
 If in case something goes wrong, buttons are available to restore the addon default list or reset the entire cipher suites to their default state. 
 
