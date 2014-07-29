@@ -1,6 +1,6 @@
 _Note : The Domains feature is in beta. Expect more changes in the future._ 
 
-Beginning with version 0.3.1 SSleuth gives you ratings for the domains with which requests are made. Typically when visiting a website, there will be several background requests made with content delivery sites and third-party sites. The connection security would also depend on the connection established with these domains. Also, at times Firefox gives an 'insecure' status if there are requests made with insecure (http only) sites. The domains tab would help to identify insecure channels.
+Beginning with version 0.3.1 SSleuth gives you ratings for the domains to which requests are made. Typically when visiting a website, there will be several background requests made with content delivery sites and third-party sites. The connection security would also depend on the connection established with these domains. Also, at times Firefox gives an 'insecure' status if there are requests made with insecure (http only) sites. The domains tab would help to identify insecure channels.
 
 The feature is enabled by default. If needed it can be turned off from preferences. 
 
