@@ -25,7 +25,7 @@ of 4.0/10 for cipher suite alone.
 
 ### Perfect forward secrecy
 If the cipher suite supports perfect forward secrecy (Ephemeral Diffie-Hellmann
-key exchange) a point of 1 is awarded. Since the points are given separately 
+key exchange) a point of 2/10 is awarded. Since the points are given separately 
 for PFS, the key exchange algorithm is not considered while rating the
 cipher suites.
 
