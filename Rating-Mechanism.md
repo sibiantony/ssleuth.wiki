@@ -11,10 +11,7 @@ The way the overall ratings are arrived at is like this : For each of the six pa
 ### Cipher suite ratings
 Cipher suite ratings are based on the encryption algorithm used and
 the HMAC. Stronger block ciphers (like AES-256, CAMELLIA-256) are rated
-the highest (10/10) while ciphers using smaller keylength (eg: DES) are demoted.
-Although RC4 ciphers are broken, at the moment
-for an attack to be practical, access to [huge amounts of data encrypted using different keys are necessary.](https://community.qualys.com/blogs/securitylabs/2013/03/19/rc4-in-tls-is-broken-now-what)
-For this reason, although RC4 is rated low, it is not the least.
+the highest (10/10) while weak ciphers (RC4, DES) are demoted.
 
 SHA-1 and MD5 digests are reportedly weak, hence there are warning
 texts on the addon panel to notify of the weakness.
